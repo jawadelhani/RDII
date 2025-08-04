@@ -6,6 +6,13 @@ const axiosInsctance= axios.create({
 });
 
 
+//all requests will contain the token in the header
+axiosInsctance.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
 class apiClient<T>{
     endpoint: string;
 
