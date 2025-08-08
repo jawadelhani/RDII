@@ -13,7 +13,7 @@ import ProtectedRoute from "./components/ProtectedRoutes";
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <ProtectedRoute />, // 🔐 only allow access if logged in
+    element: <ProtectedRoute />, 
     children: [
       {
         path: "/",

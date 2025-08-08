@@ -1,6 +1,8 @@
+// db.js
+import mysql from 'mysql2';
+import dotenv from 'dotenv';
 
-const mysql = require('mysql2');
-require('dotenv').config();
+dotenv.config();
 
 const connection = mysql.createConnection({
   host: process.env.DB_HOST,
@@ -14,4 +16,4 @@ connection.connect(err => {
   console.log("✅ Connected to MySQL");
 });
 
-module.exports = connection;
+export default connection;
